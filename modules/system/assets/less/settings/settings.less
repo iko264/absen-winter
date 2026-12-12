@@ -1,0 +1,80 @@
+@import "../../../../backend/assets/less/core/boot.less";
+
+.control-settings {
+
+    .settings-category {
+        padding: 20px;
+        background-color: @color-panel-light;
+
+        h3 {
+            margin: 0;
+            font-weight: 100;
+            color: var(--wn-text-heading, #293e50);
+        }
+    }
+
+    .settings-items {
+        padding: 20px;
+        margin: 0;
+
+        &.row {
+            font-size: 0;
+        }
+
+        &.row > .settings-item {
+            float: none;
+            vertical-align: top;
+            display: inline-block;
+        }
+
+        .settings-item > a {
+            display: block;
+            position: relative;
+            padding-left: 72px;
+            padding-top: 10px;
+            text-decoration: none;
+            margin-bottom: 20px;
+            line-height: 150%;
+            h5 {
+                margin-top: 0;
+                color: @text-color;
+                font-size: 18px;
+                line-height: 150%;
+                .text-overflow();
+            }
+
+            p {
+                color: var(--wn-text, #777);
+                font-size: 12px;
+                line-height: 150%;
+            }
+
+            .item-icon {
+                position: absolute;
+                left: 0;
+                top: 0;
+                background: var(--wn-surface-hover, #f0f0f0);
+                .border-radius(999px);
+                width: 64px;
+                height: 64px;
+                display: block;
+                text-align: center;
+                color: var(--wn-icon-strong, #555);
+                i {
+                    font-size: 52px;
+                    line-height: 64px;
+                }
+            }
+
+            &:hover {
+                h5 { color: @link-hover-color; }
+                p { color: @link-hover-color; }
+                .item-icon {
+                    background: var(--wn-surface-overlay, #e0e0e0);
+                    color: @link-hover-color;
+                }
+            }
+        }
+    }
+
+}
