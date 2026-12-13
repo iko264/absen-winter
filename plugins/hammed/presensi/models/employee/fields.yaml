@@ -1,0 +1,24 @@
+fields:
+    nip:
+        label: 'hammed.presensi::lang.models.employee.nip'
+        span: left
+        required: 1
+    nama:
+        label: 'hammed.presensi::lang.models.employee.nama'
+        span: right
+        required: 1
+    jabatan:
+        label: 'hammed.presensi::lang.models.employee.jabatan'
+        span: left
+        required: 1
+    email:
+        label: 'hammed.presensi::lang.models.employee.email'
+        span: right
+        type: email
+        required: 1
+        comment: 'Dipakai pegawai untuk login.'
+    password:
+        label: 'hammed.presensi::lang.models.employee.password'
+        type: password
+        span: left
+        comment: 'Minimal 8 karakter. Kosongkan saat edit jika tidak diubah.'

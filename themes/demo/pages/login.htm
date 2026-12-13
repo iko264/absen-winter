@@ -1,0 +1,51 @@
+title = "Login Pegawai"
+url = "/login"
+layout = "presensi"
+
+[account]
+redirect = "presensi"
+==
+<div class="card">
+    <div class="card-head">
+        <div class="brand">P</div>
+        <div>
+            <h1>Login Pegawai</h1>
+            <p class="muted">Masuk untuk melakukan presensi.</p>
+        </div>
+    </div>
+
+    {% if user %}
+        <p class="muted">Anda sudah login sebagai <strong>{{ user.name }}</strong>.</p>
+        <a class="btn btn-primary btn-block" href="{{ 'presensi'|page }}">
+            Buka Halaman Presensi
+        </a>
+    {% else %}
+        <form data-request="account::onSignin" data-request-flash>
+            <div class="form-group">
+                <label for="loginEmail">{{ loginAttributeLabel }}</label>
+                <input
+                    id="loginEmail"
+                    type="email"
+                    name="login"
+                    autocomplete="username"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="loginPassword">Password</label>
+                <input
+                    id="loginPassword"
+                    type="password"
+                    name="password"
+                    autocomplete="current-password"
+                    required
+                >
+            </div>
+
+            <button type="submit" class="btn btn-primary">Masuk</button>
+        </form>
+
+        <p class="hint">Gunakan email dan password yang diberikan oleh admin.</p>
+    {% endif %}
+</div>

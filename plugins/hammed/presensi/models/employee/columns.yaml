@@ -1,0 +1,13 @@
+columns:
+    nip:
+        label: 'hammed.presensi::lang.models.employee.nip'
+        searchable: true
+    nama:
+        label: 'hammed.presensi::lang.models.employee.nama'
+        searchable: true
+    jabatan:
+        label: 'hammed.presensi::lang.models.employee.jabatan'
+        searchable: true
+    email:
+        label: 'hammed.presensi::lang.models.employee.email'
+        searchable: true

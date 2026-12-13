@@ -1,0 +1,63 @@
+description = "Layout halaman presensi pegawai"
+==
+<!DOCTYPE html>
+<html lang="id">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>{{ this.page.title }}</title>
+        <link href="{{ 'assets/css/presensi.css'|theme }}" rel="stylesheet">
+        {% styles %}
+    </head>
+    <body>
+        <main class="app-shell">
+            {% flash %}
+                <div class="alert alert-{{ type }}">{{ message }}</div>
+            {% endflash %}
+
+            {% page %}
+        </main>
+
+        {% snowboard all %}
+        {% scripts %}
+
+        <script>
+            (function () {
+                var initializedAt = Date.now();
+
+                function updateClock() {
+                    var dateElement = document.getElementById('clock-date');
+                    var timeElement = document.getElementById('clock-time');
+                    var serverElement = dateElement || timeElement;
+                    var now = new Date();
+
+                    if (serverElement && serverElement.dataset.serverTime) {
+                        var serverTime = parseInt(serverElement.dataset.serverTime, 10) * 1000;
+                        now = new Date(serverTime + (Date.now() - initializedAt));
+                    }
+
+                    if (dateElement) {
+                        dateElement.textContent = now.toLocaleDateString('id-ID', {
+                            timeZone: 'Asia/Jakarta',
+                            day: '2-digit',
+                            month: 'long',
+                            year: 'numeric'
+                        });
+                    }
+
+                    if (timeElement) {
+                        timeElement.textContent = now.toLocaleTimeString('id-ID', {
+                            timeZone: 'Asia/Jakarta',
+                            hour: '2-digit',
+                            minute: '2-digit',
+                            second: '2-digit'
+                        });
+                    }
+                }
+
+                updateClock();
+                window.setInterval(updateClock, 1000);
+            })();
+        </script>
+    </body>
+</html>

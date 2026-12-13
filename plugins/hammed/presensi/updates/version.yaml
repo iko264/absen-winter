@@ -1,0 +1,11 @@
+1.0.0:
+    - 'First version of presensi'
+1.0.1:
+    - 'Create Employees Table'
+    - v1.0.1/create_employees_table.php
+1.0.2:
+    - 'Create Attendances Table'
+    - v1.0.2/create_attendances_table.php
+1.0.3:
+    - 'Add employee and attendance columns'
+    - v1.0.3/add_columns_to_tables.php

@@ -1,0 +1,14 @@
+name: Data Pegawai
+form: $/hammed/presensi/models/employee/fields.yaml
+modelClass: Hammed\Presensi\Models\Employee
+defaultRedirect: hammed/presensi/employees
+
+create:
+    title: Tambah Pegawai
+    redirect: hammed/presensi/employees
+    redirectClose: hammed/presensi/employees
+
+update:
+    title: Edit Pegawai
+    redirect: hammed/presensi/employees
+    redirectClose: hammed/presensi/employees

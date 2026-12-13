@@ -1,0 +1,13 @@
+title: Data Pegawai
+list: $/hammed/presensi/models/employee/columns.yaml
+modelClass: Hammed\Presensi\Models\Employee
+recordUrl: hammed/presensi/employees/update/:id
+noRecordsMessage: backend::lang.list.no_records
+recordsPerPage: 10
+showSetup: false
+showCheckboxes: false
+
+toolbar:
+    buttons: list_toolbar
+    search:
+        prompt: 'Cari pegawai...'

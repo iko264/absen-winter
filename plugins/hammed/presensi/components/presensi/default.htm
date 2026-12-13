@@ -1,0 +1,86 @@
+<div class="card">
+    <div class="card-head">
+        <div class="brand">P</div>
+        <div>
+            <h1>Presensi Pegawai</h1>
+            <p class="muted">Catat kehadiran Anda hari ini.</p>
+        </div>
+    </div>
+
+    {% if employee %}
+        <div class="employee-grid">
+            <div class="field">
+                <span>Nama</span>
+                <strong>{{ employee.nama }}</strong>
+            </div>
+            <div class="field">
+                <span>NIP</span>
+                <strong>{{ employee.nip }}</strong>
+            </div>
+            <div class="field">
+                <span>Jabatan</span>
+                <strong>{{ employee.jabatan }}</strong>
+            </div>
+            <div class="field">
+                <span>Tanggal</span>
+                <strong id="clock-date" data-server-time="{{ today.timestamp }}">{{ today|date('d-m-Y') }}</strong>
+            </div>
+            <div class="field">
+                <span>Jam</span>
+                <strong id="clock-time" data-server-time="{{ today.timestamp }}">{{ currentTime }}</strong>
+            </div>
+        </div>
+
+        <div class="actions">
+            <form class="action-box" data-request="presensi::onMasuk">
+                <button
+                    type="submit"
+                    class="btn btn-masuk"
+                    {% if attendance and attendance.check_in %}disabled{% endif %}
+                >
+                    Presensi Masuk
+                </button>
+                <span class="status">
+                    {% if attendance and attendance.check_in %}
+                        Tercatat pukul {{ attendance.check_in|slice(0, 5) }}
+                    {% else %}
+                        Belum presensi masuk
+                    {% endif %}
+                </span>
+            </form>
+
+            <form class="action-box" data-request="presensi::onPulang">
+                <button
+                    type="submit"
+                    class="btn btn-pulang"
+                    {% if not attendance or not attendance.check_in or attendance.check_out %}disabled{% endif %}
+                >
+                    Presensi Pulang
+                </button>
+                <span class="status">
+                    {% if attendance and attendance.check_out %}
+                        Tercatat pukul {{ attendance.check_out|slice(0, 5) }}
+                    {% elseif attendance and attendance.check_in %}
+                        Silakan presensi pulang
+                    {% else %}
+                        Belum presensi masuk
+                    {% endif %}
+                </span>
+            </form>
+        </div>
+
+        {% if attendance and attendance.check_out %}
+            <p class="done">Presensi hari ini sudah selesai.</p>
+        {% endif %}
+    {% else %}
+        <div class="empty">
+            Akun ini belum terhubung dengan data pegawai. Silakan hubungi admin.
+        </div>
+    {% endif %}
+
+    <div class="card-foot">
+        <form data-request="session::onLogout" data-request-data="redirect: '/login'">
+            <button type="submit" class="link-button">Keluar</button>
+        </form>
+    </div>
+</div>
